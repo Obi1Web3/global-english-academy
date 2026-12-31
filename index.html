@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global English &amp; STEM Video Academy — Classroom LMS</title>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #0f172a; --surface-2: #162036; --border: #23314d;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --accent-soft: rgba(16,185,129,0.12);
+      --gold: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(7,11,20,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    select, input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.82rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #04100b; }
+    .btn.gold { border-color: var(--gold); color: var(--gold); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #091526 100%); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: center; }
+    .pill { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(16,185,129,0.3); padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.15; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+    .license-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+    .license-status { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; }
+    .status-locked { color: var(--gold); }
+    .status-unlocked { color: var(--accent); }
+    .license-row { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .license-row input { flex: 1; min-width: 0; }
+    .hint { font-size: 0.75rem; color: var(--muted); }
+    .player-section { margin-top: 2rem; display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    video { width: 100%; border-radius: 8px; background: #000; border: 1px solid var(--border); display: block; }
+    .quiz-item { margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+    .quiz-item:last-of-type { border-bottom: none; }
+    .quiz-q { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.45rem; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .opt-btn { text-align: left; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.42rem 0.65rem; border-radius: 5px; font-size: 0.8rem; cursor: pointer; }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { border-color: var(--accent); background: rgba(16,185,129,0.22); }
+    .opt-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.18); }
+    .curriculum-head { margin: 2.5rem 0 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+    .unit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
+    .unit-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); }
+    .tag-free { color: var(--accent); font-weight: 700; }
+    .tag-pro { color: var(--gold); font-weight: 700; }
+    .unit-card h3 { margin: 0.35rem 0; font-size: 1rem; }
+    .unit-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .pricing-grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    @media (max-width: 880px) { .hero, .player-section { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> Global English &amp; STEM Video Academy</div>
+      <div class="controls">
+        <label for="langSelect" style="font-size:0.78rem;color:var(--muted);">Classroom Track:</label>
+        <select id="langSelect">
+          <option value="en">Global English (International)</option>
+          <option value="vi">English – Tiếng Việt (Vietnam Schools)</option>
+          <option value="km">English – ភាសាខ្មែរ (Cambodia Partner Track)</option>
+        </select>
+        <a class="btn primary" href="#licensing">School License &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill" id="heroPill">2027 Classroom Ready · Zero Student PII</span>
+        <h1 id="heroTitle">Animated ESL &amp; Primary STEM Video Lessons for Schools</h1>
+        <p class="sub" id="heroSub">Turnkey CEFR Pre-A1/A1 English, Phonics, and Primary Science &amp; Maths video modules with interactive classroom quizzes and bilingual caption support.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <a class="btn primary" href="#unit1-player">Watch Free Unit 1 Lesson</a>
+          <a class="btn" href="#curriculum">Browse 12-Unit Syllabus</a>
+        </div>
+      </div>
+
+      <div class="license-box" id="licensing">
+        <div class="license-status">
+          <span>SUBSCRIPTION / SCHOOL SEAT SWITCH</span>
+          <span id="statusBadge" class="status-locked">FREE PREVIEW MODE</span>
+        </div>
+        <div class="license-row">
+          <input type="text" id="licenseInput" placeholder="Enter School License Key..." aria-label="School License Key" />
+          <button class="btn primary" id="unlockBtn" type="button">Activate</button>
+        </div>
+        <div id="licenseMsg" class="hint">Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong></div>
+      </div>
+    </section>
+
+    <section id="unit1-player" class="player-section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <strong id="videoHeader">Unit 1 · Lesson 1: Greetings, Introductions &amp; Verb To Be</strong>
+          <span style="font-size:0.75rem;color:var(--accent);">HD 720p · Subtitles Active</span>
+        </div>
+        <video id="lessonVideo" controls preload="metadata">
+          <source id="videoSource" src="./media/unit01_lesson01.mp4" type="video/mp4" />
+          <track id="trackEn" kind="subtitles" srclang="en" label="Global English" src="./media/unit01_en.vtt" default />
+          <track id="trackVi" kind="subtitles" srclang="vi" label="Tiếng Việt" src="./media/unit01_vi.vtt" />
+          <track id="trackKm" kind="subtitles" srclang="km" label="ភាសាខ្មែរ" src="./media/unit01_km.vtt" />
+        </video>
+        <p id="bilingualNote" class="hint" style="margin-top:0.75rem;">Active Track: Global English (International Classroom Mode).</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <strong id="quizHeader">Unit 1 Interactive Self-Check Quiz</strong>
+          <span id="quizScore" style="font-size:0.8rem;color:var(--accent);font-weight:700;">0 / 4</span>
+        </div>
+        <div id="quizContainer"></div>
+        <button class="btn primary" id="gradeQuizBtn" type="button" style="width:100%;justify-content:center;margin-top:0.5rem;">Check Answers</button>
+      </div>
+    </section>
+
+    <div class="curriculum-head" id="curriculum">
+      <div>
+        <h2 style="margin:0;">Complete 2027 12-Unit Elementary &amp; STEM Syllabus</h2>
+        <p class="hint" style="margin:0.2rem 0 0;">Units 1–4 video lessons + bilingual captions live now; Units 5–12 scheduled in Q1 2027.</p>
+      </div>
+      <button class="btn gold" id="lockResetBtn" type="button" style="display:none;">Reset Demo Lock</button>
+    </div>
+
+    <section class="unit-grid" id="unitGrid"></section>
+
+    <section class="pricing-grid">
+      <div class="card">
+        <div class="unit-top"><span>SINGLE CLASSROOM</span><span class="tag-free">TEACHER PLAN</span></div>
+        <h3>$29 / month <span style="font-size:0.8rem;color:var(--muted);font-weight:400;">or $240/yr</span></h3>
+        <p>Full 12-unit ESL + Primary Science/Maths streaming access, interactive quizzes, and printable worksheets for 1 teacher.</p>
+        <a class="btn wa-cta" style="margin-top:1rem;" data-plan="Single Classroom Teacher Plan ($29/mo)" href="#" target="_blank" rel="noopener">Request Teacher Key &rarr;</a>
+      </div>
+      <div class="card" style="border-color:var(--accent);">
+        <div class="unit-top"><span>SCHOOL &amp; LANGUAGE CENTER</span><span class="tag-free">MOST POPULAR</span></div>
+        <h3>$299 / term <span style="font-size:0.8rem;color:var(--muted);font-weight:400;">(Up to 15 Classrooms)</span></h3>
+        <p>Multi-seat school license key, offline MP4 + WebVTT USB classroom package (zero-lag playback), and Vietnamese or Khmer bilingual tracks.</p>
+        <a class="btn primary wa-cta" style="margin-top:1rem;" data-plan="School & Language Center License ($299/term)" href="#" target="_blank" rel="noopener">Book School Onboarding &rarr;</a>
+      </div>
+      <div class="card">
+        <div class="unit-top"><span>CUSTOM WHITE-LABEL</span><span class="tag-pro">ENTERPRISE</span></div>
+        <h3>Custom Quote</h3>
+        <p>Branded school portal, custom local curriculum mapping, and Stripe / Wise / Payoneer institutional invoicing.</p>
+        <a class="btn wa-cta" style="margin-top:1rem;" data-plan="Enterprise White-Label School Portal" href="#" target="_blank" rel="noopener">Contact Curriculum Desk &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VALID_KEYS = ["ACADEMY-PRO-2027", "VIETNAM-SCHOOL-2027", "KHMER-PARTNER-2027"];
+    const STORAGE_KEY = "edtech_academy_license_v1";
+    const WA_NUMBER = "84812253354";
+    let activeUnit = 1;
+    let selectedAnswers = {};
+
+    const COPY = {
+      en: {
+        title: "Animated ESL & Primary STEM Video Lessons for Schools",
+        sub: "Turnkey CEFR Pre-A1/A1 English, Phonics, and Primary Science & Maths video modules with interactive classroom quizzes and bilingual caption support.",
+        note: "Active Track: Global English (International Classroom Mode)."
+      },
+      vi: {
+        title: "Bài Giảng Video Tiếng Anh & Khoa Học Tiểu Học Chuẩn Quốc Tế",
+        sub: "Hệ thống bài giảng hoạt hình CEFR Pre-A1/A1, Ngữ âm và Khoa học – Toán lớp 1 kèm bài tập tương tác và phụ đề song ngữ Anh – Việt cho trường học.",
+        note: "Đang bật phụ đề song ngữ: Tiếng Anh – Tiếng Việt (Vietnam Schools)."
+      },
+      km: {
+        title: "មេរៀនវីដេអូភាសាអង់គ្លេស និងវិទ្យាសាស្ត្របឋមសិក្សាសម្រាប់សាលារៀន",
+        sub: "មេរៀនវីដេអូ CEFR Pre-A1/A1 ការបញ្ចេញសំឡេង និងវិទ្យាសាស្ត្រ-គណិតវិទ្យាថ្នាក់ទី ១ ជាមួយលំហាត់អនុវត្ត និងអក្សររត់ពីរភាសា អង់គ្លេស-ខ្មែរ។",
+        note: "កំពុងបង្ហាញអក្សររត់ពីរភាសា៖ អង់គ្លេស – ភាសាខ្មែរ (Cambodia Partner Track)។"
+      }
+    };
+
+    const UNITS = [
+      { id: 1, track: "ESL A1", title: "Greetings, Introductions & Verb To Be", desc: "am/is/are, possessive adjectives (my/your/his/her), and classroom greetings.", free: true, playable: true },
+      { id: 2, track: "ESL A1", title: "Countries, Nationalities & Pronouns", desc: "Present Simple (he/she/it), subject pronouns, numbers 11–30, and blends.", free: false, playable: true },
+      { id: 3, track: "ESL A1", title: "Occupations, Negatives & Short Answers", desc: "Everyday jobs vocabulary, do/does questions, and S-blends pronunciation.", free: false, playable: true },
+      { id: 4, track: "ESL A1", title: "Family, Possessives & Everyday Verbs", desc: "Possessive 's, have/like/work/study, and consonant digraphs (sh, ch, ph, wh).", free: false, playable: true },
+      { id: 5, track: "ESL A1", title: "Abilities, Polite Requests & Past To Be", desc: "can/can't for ability, was/were/could, and polite requests (Can/Could I...?).", free: false, playable: false },
+      { id: 6, track: "ESL A1", title: "Life Stories, Past Simple & Ordinal Dates", desc: "Regular and irregular Past Simple verbs, -ed/-ing adjectives, and saying dates.", free: false, playable: false },
+      { id: 7, track: "ESL A1", title: "Food, Shopping & Quantities", desc: "Count/uncount nouns, some/any/much/many, and polite High Street shopping.", free: false, playable: false },
+      { id: 8, track: "ESL A1", title: "City & Country: Comparatives & Directions", desc: "Comparative and superlative adjectives, have got, and giving clear directions.", free: false, playable: false },
+      { id: 9, track: "ESL A1", title: "Actions Now: Present Continuous & Belongings", desc: "Present Simple vs. Present Continuous, whose/possessive pronouns, and descriptions.", free: false, playable: false },
+      { id: 10, track: "ESL A1", title: "Future Plans, Weather & Suggestions", desc: "going to for intentions and predictions, infinitive of purpose, and weather forecasts.", free: false, playable: false },
+      { id: 11, track: "ESL A1", title: "World Travel, Present Perfect & Transit", desc: "Present Perfect with ever/never/yet/just, take/get collocations, and travel English.", free: false, playable: false },
+      { id: 12, track: "STEM G1", title: "Primary Science & Maths Discovery Pack", desc: "The Five Senses, Everyday Materials, Counting 1–20, and Comparing Quantities.", free: false, playable: false }
+    ];
+
+    const QUIZZES = {
+      1: [
+        { q: "1. Complete: 'Hello, ___ name is Maya.'", opts: ["my", "you", "he", "are"], ans: 0 },
+        { q: "2. Choose the correct response to 'How are you?'", opts: ["I'm a book.", "I'm fine, thank you.", "It's three o'clock.", "Yes, she is."], ans: 1 },
+        { q: "3. Complete: 'We ___ ready to learn!'", opts: ["am", "is", "are", "be"], ans: 2 },
+        { q: "4. Which phrase greets someone politely?", opts: ["Nice to meet you!", "Good night, goodbye!", "Where is the bus?", "Too expensive!"], ans: 0 }
+      ],
+      2: [
+        { q: "1. Complete: 'Where ___ you from?'", opts: ["is", "am", "are", "be"], ans: 2 },
+        { q: "2. 'She is a teacher. ___ classroom is bright.'", opts: ["His", "Her", "They", "My"], ans: 1 },
+        { q: "3. Which number comes after twenty-nine?", opts: ["nineteen", "thirteen", "thirty", "twelve"], ans: 2 },
+        { q: "4. Which word starts with a 'gr' blend?", opts: ["frog", "train", "green", "plane"], ans: 2 }
+      ],
+      3: [
+        { q: "1. 'Is he a pilot? Yes, he ___.'", opts: ["am", "are", "is", "isn't"], ans: 2 },
+        { q: "2. 'Is she a chef? No, she ___.'", opts: ["isn't", "aren't", "am not", "is"], ans: 0 },
+        { q: "3. Who designs buildings?", opts: ["A chef", "An architect", "A pilot", "A nurse"], ans: 1 },
+        { q: "4. Which word starts with an 'st' blend?", opts: ["smile", "star", "swim", "snow"], ans: 1 }
+      ],
+      4: [
+        { q: "1. 'This is ___ bicycle.' (belonging to Leo)", opts: ["Leo", "Leos", "Leo's", "Leo is"], ans: 2 },
+        { q: "2. Complete: 'I ___ two sisters.'", opts: ["have", "has", "am", "is"], ans: 0 },
+        { q: "3. 'My parents ___ in the city.'", opts: ["works", "work", "working", "is work"], ans: 1 },
+        { q: "4. Which word begins with a 'ch' digraph?", opts: ["ship", "phone", "chair", "whale"], ans: 2 }
+      ]
+    };
+
+    function wireWhatsAppLinks() {
+      document.querySelectorAll(".wa-cta").forEach(el => {
+        const plan = el.dataset.plan || "School License";
+        const msg = encodeURIComponent(`Hello, I would like to inquire about the ${plan} for Global English & STEM Video Academy.`);
+        el.href = `https://wa.me{WA_NUMBER}?text=${msg}`;
+      });
+    }
+
+    function loadUnit(unitId) {
+      const u = UNITS.find(x => x.id === unitId) || UNITS[0];
+      activeUnit = u.id;
+      selectedAnswers = {};
+      const pad = String(u.id).padStart(2, "0");
+
+      document.getElementById("videoHeader").textContent = `Unit ${u.id} · Lesson 1: ${u.title}`;
+      document.getElementById("quizHeader").textContent = `Unit ${u.id} Interactive Self-Check Quiz`;
+      document.getElementById("quizScore").textContent = "0 / 4";
+
+      const vid = document.getElementById("lessonVideo");
+      document.getElementById("videoSource").src = `./media/unit${pad}_lesson01.mp4`;
+      document.getElementById("trackEn").src = `./media/unit${pad}_en.vtt`;
+      document.getElementById("trackVi").src = `./media/unit${pad}_vi.vtt`;
+      document.getElementById("trackKm").src = `./media/unit${pad}_km.vtt`;
+      vid.load();
+
+      const lang = document.getElementById("langSelect").value;
+      setTimeout(() => {
+        if (vid.textTracks) {
+          for (let i = 0; i < vid.textTracks.length; i++) {
+            vid.textTracks[i].mode = (vid.textTracks[i].language === lang) ? "showing" : "disabled";
+          }
+        }
+      }, 150);
+
+      renderQuiz();
+      document.getElementById("unit1-player").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      const items = QUIZZES[activeUnit] || QUIZZES[1];
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = items.map((item, qi) => `
+        <div class="quiz-item" data-qi="${qi}">
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-opts">
+            ${item.opts.map((opt, oi) => `<button type="button" class="opt-btn" data-qi="${qi}" data-oi="${oi}">${opt}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          selectedAnswers[qi] = oi;
+          box.querySelectorAll(`.opt-btn[data-qi="${qi}"]`).forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+    }
+
+    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
+      const items = QUIZZES[activeUnit] || QUIZZES[1];
+      let score = 0;
+      items.forEach((item, qi) => {
+        const chosen = selectedAnswers[qi];
+        document.querySelectorAll(`.opt-btn[data-qi="${qi}"]`).forEach(btn => {
+          const oi = Number(btn.dataset.oi);
+          btn.classList.remove("correct", "wrong");
+          if (oi === item.ans) btn.classList.add("correct");
+          else if (oi === chosen) btn.classList.add("wrong");
+        });
+        if (chosen === item.ans) score++;
+      });
+      document.getElementById("quizScore").textContent = `${score} / ${items.length}`;
+    });
+
+    function isUnlocked() {
+      const saved = (localStorage.getItem(STORAGE_KEY) || "").trim().toUpperCase();
+      return VALID_KEYS.includes(saved);
+    }
+
+    function renderUnits() {
+      const unlocked = isUnlocked();
+      const badge = document.getElementById("statusBadge");
+      const resetBtn = document.getElementById("lockResetBtn");
+      if (unlocked) {
+        badge.textContent = "SCHOOL LICENSE ACTIVE";
+        badge.className = "status-unlocked";
+        resetBtn.style.display = "inline-flex";
+      } else {
+        badge.textContent = "FREE PREVIEW MODE";
+        badge.className = "status-locked";
+        resetBtn.style.display = "none";
+      }
+
+      const grid = document.getElementById("unitGrid");
+      grid.innerHTML = UNITS.map(u => {
+        const open = u.free || unlocked;
+        let actionHtml = `<a class="btn gold" href="#licensing">Unlock with School Key</a>`;
+        if (open && u.playable) {
+          actionHtml = `<button type="button" class="btn primary" onclick="loadUnit(${u.id})">Launch Classroom Module &rarr;</button>`;
+        } else if (open && !u.playable) {
+          actionHtml = `<span class="hint">Scheduled in Q1 2027 Release Batch</span>`;
+        }
+        return `
+          <article class="unit-card">
+            <div>
+              <div class="unit-top">
+                <span>UNIT ${String(u.id).padStart(2, "0")} · ${u.track}</span>
+                <span class="${open ? "tag-free" : "tag-pro"}">${u.free ? "FREE OPEN ACCESS" : (unlocked ? "UNLOCKED" : "PRO LICENSE")}</span>
+              </div>
+              <h3>${u.title}</h3>
+              <p>${u.desc}</p>
+            </div>
+            <div>${actionHtml}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("licenseInput").value.trim().toUpperCase();
+      const msg = document.getElementById("licenseMsg");
+      if (VALID_KEYS.includes(val)) {
+        localStorage.setItem(STORAGE_KEY, val);
+        msg.innerHTML = `<span style="color:var(--accent);">License activated (${val}). Units 1–4 unlocked!</span>`;
+        renderUnits();
+      } else {
+        msg.innerHTML = `<span style="color:var(--danger);">Invalid key. Use demo key <strong>ACADEMY-PRO-2027</strong> or contact WhatsApp desk.</span>`;
+      }
+    });
+
+    document.getElementById("lockResetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("licenseInput").value = "";
+      document.getElementById("licenseMsg").innerHTML = 'Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong>';
+      renderUnits();
+    });
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const lang = e.target.value;
+      const c = COPY[lang] || COPY.en;
+      document.getElementById("heroTitle").textContent = c.title;
+      document.getElementById("heroSub").textContent = c.sub;
+      document.getElementById("bilingualNote").textContent = c.note;
+
+      const vid = document.getElementById("lessonVideo");
+      if (vid && vid.textTracks) {
+        for (let i = 0; i < vid.textTracks.length; i++) {
+          vid.textTracks[i].mode = (vid.textTracks[i].language === lang) ? "showing" : "disabled";
+        }
+      }
+    });
+
+    wireWhatsAppLinks();
+    renderQuiz();
+    renderUnits();
+  </script>
+</body>
+</html>
