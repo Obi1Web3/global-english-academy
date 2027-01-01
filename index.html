@@ -94,7 +94,7 @@
           <input type="text" id="licenseInput" placeholder="Enter School License Key..." aria-label="School License Key" />
           <button class="btn primary" id="unlockBtn" type="button">Activate</button>
         </div>
-        <div id="licenseMsg" class="hint">Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong></div>
+        <div id="licenseMsg" class="hint">Enter your institutional license key issued by our Curriculum Desk.</div>
       </div>
     </section>
 
@@ -358,7 +358,7 @@
     document.getElementById("lockResetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("licenseInput").value = "";
-      document.getElementById("licenseMsg").innerHTML = 'Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong>';
+      document.getElementById("licenseMsg").innerHTML = 'Enter your institutional license key issued by our Curriculum Desk.';
       renderUnits();
     });
 
@@ -383,4 +383,5 @@
   </script>
 </body>
 </html>
+
 
