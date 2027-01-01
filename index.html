@@ -94,7 +94,7 @@
           <input type="text" id="licenseInput" placeholder="Enter School License Key..." aria-label="School License Key" />
           <button class="btn primary" id="unlockBtn" type="button">Activate</button>
         </div>
-        <div id="licenseMsg" class="hint">Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong></div>
+        <div id="licenseMsg" class="hint">Enter the institutional license key issued by our Curriculum Desk.</div>
       </div>
     </section>
 
@@ -351,14 +351,14 @@
         msg.innerHTML = `<span style="color:var(--accent);">License activated (${val}). Units 1–4 unlocked!</span>`;
         renderUnits();
       } else {
-        msg.innerHTML = `<span style="color:var(--danger);">Invalid key. Use demo key <strong>ACADEMY-PRO-2027</strong> or contact WhatsApp desk.</span>`;
+        msg.innerHTML = `<span style="color:var(--danger);">Invalid license key. Contact our WhatsApp Curriculum Desk for a 14-day school pilot key.</span>`;
       }
     });
 
     document.getElementById("lockResetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("licenseInput").value = "";
-      document.getElementById("licenseMsg").innerHTML = 'Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong>';
+      document.getElementById("licenseMsg").innerHTML = 'Enter the institutional license key issued by our Curriculum Desk.';
       renderUnits();
     });
 
@@ -383,3 +383,4 @@
   </script>
 </body>
 </html>
+
