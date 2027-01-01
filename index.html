@@ -109,13 +109,10 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
           <strong id="videoHeader">Unit 1 · Lesson 1: Greetings, Introductions &amp; Verb To Be</strong>
-          <span style="font-size:0.75rem;color:var(--accent);">HD 720p · Subtitles Active</span>
+          <span style="font-size:0.75rem;color:var(--accent);">HD 720p · Vector Animated</span>
         </div>
         <video id="lessonVideo" controls preload="metadata">
           <source id="videoSource" src="./media/unit01_lesson01.mp4" type="video/mp4" />
-          <track id="trackEn" kind="subtitles" srclang="en" label="Global English" src="./media/unit01_en.vtt" default />
-          <track id="trackVi" kind="subtitles" srclang="vi" label="Tiếng Việt" src="./media/unit01_vi.vtt" />
-          <track id="trackKm" kind="subtitles" srclang="km" label="ភាសាខ្មែរ" src="./media/unit01_km.vtt" />
         </video>
         <p id="bilingualNote" class="hint" style="margin-top:0.75rem;">Active Track: Global English (International Classroom Mode).</p>
       </div>
@@ -256,10 +253,7 @@
 
       const lang = document.getElementById("langSelect").value;
       setTimeout(() => {
-        if (vid.textTracks) {
-          for (let i = 0; i < vid.textTracks.length; i++) {
-            vid.textTracks[i].mode = (vid.textTracks[i].language === lang) ? "showing" : "disabled";
-          }
+        
         }
       }, 150);
 
@@ -377,10 +371,7 @@
       document.getElementById("bilingualNote").textContent = c.note;
 
       const vid = document.getElementById("lessonVideo");
-      if (vid && vid.textTracks) {
-        for (let i = 0; i < vid.textTracks.length; i++) {
-          vid.textTracks[i].mode = (vid.textTracks[i].language === lang) ? "showing" : "disabled";
-        }
+      
       }
     });
 
@@ -390,6 +381,7 @@
   </script>
 </body>
 </html>
+
 
 
 
