@@ -77,7 +77,7 @@
     <section class="hero">
       <div>
         <span class="pill" id="heroPill">2027 Classroom Ready · Zero Student PII</span>
-        <h1 id="heroTitle">Animated ESL &amp; Primary STEM Video Lessons for Schools</h1>
+        <h1 id="heroTitle">ESL &amp; Primary STEM Video Lessons for Schools</h1>
         <p class="sub" id="heroSub">Turnkey CEFR Pre-A1/A1 English, Phonics, and Primary Science &amp; Maths video modules with interactive classroom quizzes and bilingual caption support.</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
           <a class="btn primary" href="#unit1-player">Watch Free Unit 1 Lesson</a>
@@ -94,7 +94,7 @@
           <input type="text" id="licenseInput" placeholder="Enter School License Key..." aria-label="School License Key" />
           <button class="btn primary" id="unlockBtn" type="button">Activate</button>
         </div>
-        <div id="licenseMsg" class="hint">Enter the institutional license key issued by our Curriculum Desk.</div>
+        <div id="licenseMsg" class="hint">Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong></div>
       </div>
     </section>
 
@@ -110,10 +110,6 @@
           <track id="trackVi" kind="subtitles" srclang="vi" label="Tiếng Việt" src="./media/unit01_vi.vtt" />
           <track id="trackKm" kind="subtitles" srclang="km" label="ភាសាខ្មែរ" src="./media/unit01_km.vtt" />
         </video>
-                <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.85rem;">
-          <a id="wsLink" class="btn" href="./worksheets/unit01_worksheet.html" target="_blank" rel="noopener">Printable Student Worksheet &rarr;</a>
-          <a id="ansLink" class="btn gold" href="./worksheets/unit01_answers.html" target="_blank" rel="noopener">Teacher Correction Sheet (Answers) &rarr;</a>
-        </div>
         <p id="bilingualNote" class="hint" style="margin-top:0.75rem;">Active Track: Global English (International Classroom Mode).</p>
       </div>
 
@@ -130,7 +126,7 @@
     <div class="curriculum-head" id="curriculum">
       <div>
         <h2 style="margin:0;">Complete 2027 12-Unit Elementary &amp; STEM Syllabus</h2>
-        <p class="hint" style="margin:0.2rem 0 0;">Units 1–8 video lessons + bilingual captions live now; Units 9–12 scheduled next.</p>
+        <p class="hint" style="margin:0.2rem 0 0;">Units 1–4 video lessons + bilingual captions live now; Units 5–12 scheduled in Q1 2027.</p>
       </div>
       <button class="btn gold" id="lockResetBtn" type="button" style="display:none;">Reset Demo Lock</button>
     </div>
@@ -168,7 +164,7 @@
 
     const COPY = {
       en: {
-        title: "Animated ESL & Primary STEM Video Lessons for Schools",
+        title: "ESL & Primary STEM Video Lessons for Schools",
         sub: "Turnkey CEFR Pre-A1/A1 English, Phonics, and Primary Science & Maths video modules with interactive classroom quizzes and bilingual caption support.",
         note: "Active Track: Global English (International Classroom Mode)."
       },
@@ -189,10 +185,10 @@
       { id: 2, track: "ESL A1", title: "Countries, Nationalities & Pronouns", desc: "Present Simple (he/she/it), subject pronouns, numbers 11–30, and blends.", free: false, playable: true },
       { id: 3, track: "ESL A1", title: "Occupations, Negatives & Short Answers", desc: "Everyday jobs vocabulary, do/does questions, and S-blends pronunciation.", free: false, playable: true },
       { id: 4, track: "ESL A1", title: "Family, Possessives & Everyday Verbs", desc: "Possessive 's, have/like/work/study, and consonant digraphs (sh, ch, ph, wh).", free: false, playable: true },
-      { id: 5, track: "ESL A1", title: "Abilities, Polite Requests & Past To Be", desc: "can/can't for ability, was/were/could, and polite requests (Can/Could I...?).", free: false, playable: true },
-      { id: 6, track: "ESL A1", title: "Life Stories, Past Simple & Ordinal Dates", desc: "Regular and irregular Past Simple verbs, -ed/-ing adjectives, and saying dates.", free: false, playable: true },
-      { id: 7, track: "ESL A1", title: "Food, Shopping & Quantities", desc: "Count/uncount nouns, some/any/much/many, and polite High Street shopping.", free: false, playable: true },
-      { id: 8, track: "ESL A1", title: "City & Country: Comparatives & Directions", desc: "Comparative and superlative adjectives, have got, and giving clear directions.", free: false, playable: true },
+      { id: 5, track: "ESL A1", title: "Abilities, Polite Requests & Past To Be", desc: "can/can't for ability, was/were/could, and polite requests (Can/Could I...?).", free: false, playable: false },
+      { id: 6, track: "ESL A1", title: "Life Stories, Past Simple & Ordinal Dates", desc: "Regular and irregular Past Simple verbs, -ed/-ing adjectives, and saying dates.", free: false, playable: false },
+      { id: 7, track: "ESL A1", title: "Food, Shopping & Quantities", desc: "Count/uncount nouns, some/any/much/many, and polite High Street shopping.", free: false, playable: false },
+      { id: 8, track: "ESL A1", title: "City & Country: Comparatives & Directions", desc: "Comparative and superlative adjectives, have got, and giving clear directions.", free: false, playable: false },
       { id: 9, track: "ESL A1", title: "Actions Now: Present Continuous & Belongings", desc: "Present Simple vs. Present Continuous, whose/possessive pronouns, and descriptions.", free: false, playable: false },
       { id: 10, track: "ESL A1", title: "Future Plans, Weather & Suggestions", desc: "going to for intentions and predictions, infinitive of purpose, and weather forecasts.", free: false, playable: false },
       { id: 11, track: "ESL A1", title: "World Travel, Present Perfect & Transit", desc: "Present Perfect with ever/never/yet/just, take/get collocations, and travel English.", free: false, playable: false },
@@ -223,30 +219,6 @@
         { q: "2. Complete: 'I ___ two sisters.'", opts: ["have", "has", "am", "is"], ans: 0 },
         { q: "3. 'My parents ___ in the city.'", opts: ["works", "work", "working", "is work"], ans: 1 },
         { q: "4. Which word begins with a 'ch' digraph?", opts: ["ship", "phone", "chair", "whale"], ans: 2 }
-      ],
-      5: [
-        { q: "1. 'Leo can play the guitar, but he ___ fly a plane.'", opts: ["can", "can't", "is", "was"], ans: 1 },
-        { q: "2. Polite request: '___ I borrow a pencil, please?'", opts: ["Could", "Am", "Does", "Were"], ans: 0 },
-        { q: "3. 'Yesterday I ___ at the library.'", opts: ["were", "are", "was", "am"], ans: 2 },
-        { q: "4. 'My friends ___ at the museum yesterday.'", opts: ["was", "were", "is", "be"], ans: 1 }
-      ],
-      6: [
-        { q: "1. Past Simple: 'Maya ___ Angkor Wat last month.'", opts: ["visit", "visits", "visited", "visiting"], ans: 2 },
-        { q: "2. 'She ___ photos and wrote a travel story.'", opts: ["take", "took", "taken", "takes"], ans: 1 },
-        { q: "3. Which ordinal date is correct?", opts: ["January one", "January first", "January three", "January two"], ans: 1 },
-        { q: "4. 'The science lesson was ___, so the students were excited.'", opts: ["excited", "exciting", "excite", "excites"], ans: 1 }
-      ],
-      7: [
-        { q: "1. 'We have ___ fresh mangoes and bananas.'", opts: ["any", "some", "much", "a"], ans: 1 },
-        { q: "2. 'We don't have ___ rice left.'", opts: ["some", "many", "any", "three"], ans: 2 },
-        { q: "3. 'How ___ apples do you need?'", opts: ["much", "many", "some", "is"], ans: 1 },
-        { q: "4. Polite ordering: '___ like a cup of green tea, please.'", opts: ["I'd", "I'm", "I've", "I"], ans: 0 }
-      ],
-      8: [
-        { q: "1. 'Phnom Penh is ___ than a quiet village.'", opts: ["busy", "busier", "busiest", "more busy"], ans: 1 },
-        { q: "2. 'Mount Everest is the ___ mountain in the world.'", opts: ["higher", "high", "highest", "most high"], ans: 2 },
-        { q: "3. Giving directions: 'Go ___ ahead and turn left.'", opts: ["straight", "between", "under", "behind"], ans: 0 },
-        { q: "4. 'The museum is ___ to the park.'", opts: ["front", "next", "straight", "left"], ans: 1 }
       ]
     };
 
@@ -269,9 +241,7 @@
       document.getElementById("quizScore").textContent = "0 / 4";
 
       const vid = document.getElementById("lessonVideo");
-            document.getElementById("videoSource").src = `./media/unit${pad}_lesson01.mp4`;
-      document.getElementById("wsLink").href = `./worksheets/unit${pad}_worksheet.html`;
-      document.getElementById("ansLink").href = `./worksheets/unit${pad}_answers.html`;
+      document.getElementById("videoSource").src = `./media/unit${pad}_lesson01.mp4`;
       document.getElementById("trackEn").src = `./media/unit${pad}_en.vtt`;
       document.getElementById("trackVi").src = `./media/unit${pad}_vi.vtt`;
       document.getElementById("trackKm").src = `./media/unit${pad}_km.vtt`;
@@ -378,17 +348,17 @@
       const msg = document.getElementById("licenseMsg");
       if (VALID_KEYS.includes(val)) {
         localStorage.setItem(STORAGE_KEY, val);
-        msg.innerHTML = `<span style="color:var(--accent);">License activated (${val}). Units 1–8 unlocked!</span>`;
+        msg.innerHTML = `<span style="color:var(--accent);">License activated (${val}). Units 1–4 unlocked!</span>`;
         renderUnits();
       } else {
-        msg.innerHTML = `<span style="color:var(--danger);">Invalid license key. Contact our WhatsApp Curriculum Desk for a 14-day school pilot key.</span>`;
+        msg.innerHTML = `<span style="color:var(--danger);">Invalid key. Use demo key <strong>ACADEMY-PRO-2027</strong> or contact WhatsApp desk.</span>`;
       }
     });
 
     document.getElementById("lockResetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("licenseInput").value = "";
-      document.getElementById("licenseMsg").innerHTML = 'Enter the institutional license key issued by our Curriculum Desk.';
+      document.getElementById("licenseMsg").innerHTML = 'Demo Trial Key for School Directors: <strong>ACADEMY-PRO-2027</strong>';
       renderUnits();
     });
 
@@ -413,6 +383,4 @@
   </script>
 </body>
 </html>
-
-
 
